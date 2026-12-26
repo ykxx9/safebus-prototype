@@ -1,0 +1,37 @@
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.hero h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    opacity: 0.85;
+}
+
+/* MAP SECTION */
+.map-section {
+    margin-top: 30px;
+}
+
+.map-section h2 {
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+    color: #dfe3eb;
+}
+
+/* HOME MAP */
+.home-map {
+    width: 100%;
+    height: 420px;
+    border-radius: 16px;
+    border: 2px solid #333;
+    filter: brightness(0.9);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}

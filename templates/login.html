@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('send_static', path='css/login.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="login-wrapper fade-in">
+
+    <div class="login-card card">
+        <h2>Login</h2>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            <!-- ROLE -->
+            <label>Login As</label>
+            <select name="role" required>
+                <option value="parent">Parent</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <!-- USERNAME -->
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Enter username" required>
+
+            <!-- PASSWORD -->
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter password" required>
+
+            <button class="btn login-btn">Login</button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('send_static', path='css/admin_requests.css') }}">
+{% endblock %}
+{% block content %}
+<h2 class="page-title">Missed Pickup Requests</h2>
+
+<div class="card">
+  <div id="requests_panel">Loading requests...</div>
+</div>
+
+<script>
+async function loadRequests(){
+  const r = await fetch('/api/requests');
+  const data = await r.json();
+  const container = document.getElementById('requests_panel');
+  if(!data.length) { container.innerHTML = '<div class="muted">No requests</div>'; return; }
+  container.innerHTML = data.map(req=>{
+    return `<div class="req-row card small">
+      <div><b>${req.request_id}</b> — Child: ${req.child_id} — Parent: ${req.parent_id}</div>
+      <div class="muted">${req.timestamp}</div>
+      <div class="req-actions"><button class="btn small" onclick="assign('${req.request_id}')">Auto Assign</button></div>
+    </div>`;
+  }).join('');
+}
+async function assign(id){
+  const buses = await (await fetch('/api/buses')).json();
+  if(!buses.length) return alert('No buses');
+  const busid = buses[0].bus_id;
+  await fetch('/api/assign_bus', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({request_id:id, bus_id:busid})});
+  setTimeout(loadRequests, 300);
+}
+setInterval(loadRequests, 5000);
+loadRequests();
+</script>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('send_static', path='css/gps.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="gps-container fade-in">
+    <h2>📱 SafeBus Phone GPS</h2>
+    <p>Press start to send live GPS updates to SafeBus.</p>
+
+    <label>Bus ID</label>
+    <input id="bus_id" value="BUS101">
+
+    <button class="btn" onclick="startGPS()">Start Tracking</button>
+
+    <p id="gps_status" class="status">Status: Idle</p>
+</div>
+
+<script>
+function startGPS(){
+    document.getElementById("gps_status").innerText = "Status: Tracking...";
+
+    navigator.geolocation.watchPosition(pos => {
+        fetch("/api/update_locations", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                bus_id: document.getElementById("bus_id").value,
+                lat: pos.coords.latitude,
+                lng: pos.coords.longitude,
+                speed: pos.coords.speed || 20,
+                available_seats: 10
+            })
+        });
+    });
+}
+</script>
+{% endblock %}

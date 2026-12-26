@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('send_static', path='css/parent_dashboard.css') }}">
+{% endblock %}
+{% block content %}
+<h2 class="page-title">Parent Dashboard</h2>
+
+<div class="card grid-2">
+  <div>
+    <div class="card small">
+      <h4>Student Status</h4>
+      <div id="status_panel">Loading...</div>
+      <div style="margin-top:10px;"><button class="btn" onclick="reportMissed()">Report Missed Bus</button></div>
+    </div>
+
+    <div class="card small">
+      <h4>Assigned Bus</h4>
+      <div id="assigned_bus">—</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h4>Live Map</h4>
+      <img src="{{ url_for('send_static', path='img/map.png') }}" class="map-img">
+    </div>
+  </div>
+</div>
+
+<script>
+const map = initMap('map');
+let pmarkers = {};
+
+startPolling('/api/student_status?student_id=S1', (err,data)=>{
+  if(err) return;
+  const panel = document.getElementById('status_panel');
+  panel.innerHTML = '';
+  (data||[]).forEach(s=>{
+    panel.innerHTML += `<div><b>${s.child_name}</b> — ${s.status} at ${s.stop_name || '—'}</div>`;
+    if(s.bus_id) document.getElementById('assigned_bus').innerText = s.bus_id;
+  });
+});
+
+startPolling('/api/bus_locations', (err,data)=>{
+  if(err) return;
+  data.forEach(b=>{
+    let lat = parseFloat(b.lat), lng = parseFloat(b.lng);
+    if(!pmarkers[b.bus_id]) pmarkers[b.bus_id] = placeBusMarker(map, lat, lng, b.bus_id);
+    else pmarkers[b.bus_id].setLatLng([lat,lng]);
+  });
+});
+
+function reportMissed(){
+  fetch('/api/missed_request', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({parent_id:'P1', child_id:'S1', lat:19.0760, lng:72.8777})})
+  .then(r=>r.json()).then(d=>alert(JSON.stringify(d)));
+}
+</script>
+{% endblock %}

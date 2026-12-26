@@ -1,0 +1,2 @@
+alert_id,bus_id,alert_type,confidence,timestamp,description
+D1,BUS102,driver_distracted,0.85,2025-11-22T08:09:00,driver looked away

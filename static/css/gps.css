@@ -1,0 +1,36 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background: #1f2022;
+    color: white;
+    padding: 20px;
+}
+
+.gps-container {
+    max-width: 420px;
+    margin: auto;
+    background: #2b2d2f;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.35);
+}
+
+input {
+    background: #1f2022;
+    border: 1px solid #333;
+    padding: 10px;
+    color: white;
+    border-radius: 10px;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1rem;
+}
+
+.status {
+    margin-top: 15px;
+    opacity: 0.8;
+}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('send_static', path='css/admin_alerts.css') }}">
+{% endblock %}
+{% block content %}
+<h2 class="page-title">Alerts</h2>
+
+<div class="card">
+  <div class="alerts-grid">
+    <div class="alerts-list card">
+      <h4>Active Alerts</h4>
+      <div id="alerts_list">Loading...</div>
+    </div>
+
+    <div class="alerts-map card">
+      <h4>Map</h4>
+      <img src="{{ url_for('send_static', path='img/map.png') }}" class="map-img">
+    </div>
+  </div>
+</div>
+
+<script>
+const map = initMap('map');
+let alertMarkers = {};
+
+startPolling('/api/alerts', (err, data) => {
+  if(err) return;
+  const container = document.getElementById('alerts_list');
+  container.innerHTML = '';
+  const arr = data.alerts || [];
+  if(arr.length===0) container.innerHTML = '<div class="muted">No alerts</div>';
+  arr.forEach(a=>{
+    const el = document.createElement('div');
+    el.className = 'alert-row';
+    el.innerHTML = `<div class="row-left"><b>${a.alert_type}</b><div class="muted small">${a.timestamp||''}</div></div>
+                    <div class="row-right"><div>${a.description||''}</div>
+                    <div class="alert-actions"><button class="btn small" onclick="ack('${a.alert_id}')">Acknowledge</button>
+                    <button class="btn small ghost" onclick="centerMap(${a.lat||0},${a.lng||0})">View</button></div></div>`;
+    container.appendChild(el);
+
+    // place marker
+    if(a.lat && a.lng){
+      const id = a.alert_id;
+      if(!alertMarkers[id]) alertMarkers[id] = placeBusMarker(map, parseFloat(a.lat), parseFloat(a.lng), a.alert_type);
+      else alertMarkers[id].setLatLng([parseFloat(a.lat), parseFloat(a.lng)]);
+    }
+  });
+});
+
+function ack(id){
+  fetch('/api/ack_alert', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({alert_id:id})})
+  .then(()=>{/* refresh will pick up via polling */});
+}
+function centerMap(lat,lng){
+  if(!lat||!lng) return;
+  map.setView([lat,lng],15);
+}
+</script>
+{% endblock %}

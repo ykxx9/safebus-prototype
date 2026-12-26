@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('send_static', path='css/home.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero card fade-in">
+    <h1>Welcome to Bus Matrix</h1>
+    <p>Your realtime school bus safety and live tracking system.</p>
+</section>
+
+<!-- LIVE PREVIEW MAP -->
+<section class="map-section fade-in">
+    <h2>Live Bus Map Preview</h2>
+    <img src="{{ url_for('send_static', path='img/map.png') }}" class="map-img">
+</section>
+
+<script>
+// Home page map preview
+const hmap = initMap('home_map');
+let hmarkers = {};
+
+startPolling('/api/bus_locations', (err, data) => {
+    if (err || !data) return;
+
+    data.forEach(b => {
+        let lat = parseFloat(b.lat),
+            lng = parseFloat(b.lng);
+
+        if (!hmarkers[b.bus_id]) {
+            hmarkers[b.bus_id] = placeBusMarker(hmap, lat, lng, b.bus_id);
+        } else {
+            hmarkers[b.bus_id].setLatLng([lat, lng]);
+        }
+    });
+});
+</script>
+
+{% endblock %}

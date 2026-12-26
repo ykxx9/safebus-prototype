@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('send_static', path='css/parent_request.css') }}">
+{% endblock %}
+{% block content %}
+<h2 class="page-title">Report Missed Bus</h2>
+
+<div class="card" style="max-width:680px;">
+  <form id="miss_form" onsubmit="event.preventDefault(); send();">
+    <label>Parent ID</label>
+    <input id="parent_id" value="P1" class="input-text">
+    <label>Child ID</label>
+    <input id="child_id" value="S1" class="input-text">
+    <div style="display:flex;gap:8px;">
+      <div style="flex:1">
+        <label>Lat</label>
+        <input id="lat" value="19.0760" class="input-text">
+      </div>
+      <div style="flex:1">
+        <label>Lng</label>
+        <input id="lng" value="72.8777" class="input-text">
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <button class="btn">Send Request</button>
+    </div>
+  </form>
+  <div id="resp" style="margin-top:12px;"></div>
+</div>
+
+<script>
+function send(){
+  const payload = {
+    parent_id: document.getElementById('parent_id').value,
+    child_id: document.getElementById('child_id').value,
+    lat: parseFloat(document.getElementById('lat').value),
+    lng: parseFloat(document.getElementById('lng').value)
+  };
+  fetch('/api/missed_request', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)})
+  .then(r=>r.json()).then(d=>{
+    document.getElementById('resp').innerText = JSON.stringify(d);
+  });
+}
+</script>
+{% endblock %}

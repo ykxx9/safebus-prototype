@@ -1,0 +1,7 @@
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+.header { background: #2b7cff; color: white; padding: 10px; }
+.container { padding: 12px; }
+.map { height: 500px; width: 100%; }
+.panel { border: 1px solid #ddd; padding: 8px; margin-top: 8px; }
+.btn { padding: 6px 10px; border-radius: 4px; cursor: pointer; background: #2b7cff; color: white; border: none; }
+.alert { padding: 6px; margin: 6px 0; border-left: 4px solid red; }

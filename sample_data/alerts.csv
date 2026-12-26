@@ -1,0 +1,2 @@
+alert_id,alert_type,bus_id,student_id,description,lat,lng,timestamp,acknowledged,severity
+A1001,route_deviation,BUS102,,"Stopped at unknown point",19.101,72.852,2025-11-22T08:10:12,false,medium

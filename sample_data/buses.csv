@@ -1,0 +1,5 @@
+bus_id,route_id,bus_number,capacity,route_color
+BUS101,R1,101,40,#FF5733
+BUS102,R1,102,40,#FF5733
+BUS201,R2,201,40,#33FF57
+BUS202,R2,202,40,#33FF57

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SafeBus GPS Tracker</title>
+    <link rel="stylesheet" href="/static/css/gps.css">
+</head>
+<body>
+
+<div class="gps-container">
+    <h2>📍 SafeBus Mobile GPS</h2>
+    <p>Press Start to send your phone's live GPS to the SafeBus server.</p>
+
+    <label>Bus ID</label>
+    <input id="bus_id" value="BUS101">
+
+    <button class="btn" onclick="startTracking()">Start Tracking</button>
+
+    <p id="status" class="status">Status: Idle</p>
+</div>
+
+<script>
+function startTracking() {
+    document.getElementById("status").innerText = "Status: Tracking...";
+
+    navigator.geolocation.watchPosition(pos => {
+        fetch("/api/update_locations", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                bus_id: document.getElementById("bus_id").value,
+                lat: pos.coords.latitude,
+                lng: pos.coords.longitude,
+                speed: pos.coords.speed || 20,
+                available_seats: 10
+            })
+        });
+    }, err => {
+        alert("GPS Permission needed");
+    }, { enableHighAccuracy: true });
+}
+</script>
+
+</body>
+</html>

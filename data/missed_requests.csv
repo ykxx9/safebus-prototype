@@ -1,0 +1,2 @@
+timestamp,parent_id,request_id,child_id,status,message,assigned_bus
+2025-11-22T06:59:33.975557+00:00,P1,R202511220659337742,S1,assigned,No bus found,BUS101

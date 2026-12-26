@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Matrix</title>
+
+    <!-- Professional font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+
+    <!-- Base Theme -->
+    <link rel="stylesheet" href="{{ url_for('send_static', path='css/base.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- FIXED NAVBAR -->
+    <header class="navbar">
+        <div class="navbar-inner">
+            <div class="brand">Bus Matrix</div>
+
+            <nav class="nav-links">
+                {% if not session.get('role') %}
+                    <a href="{{ url_for('home') }}">Home</a>
+                    <a href="{{ url_for('login') }}">Login</a>
+                {% elif session.get('role') == 'admin' %}
+                    <a href="{{ url_for('home') }}">Home</a>
+                    <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('admin_track_bus') }}">Track Bus</a>
+                    <a href="{{ url_for('admin_alerts') }}">Alerts</a>
+                    <a href="{{ url_for('admin_requests') }}">Requests</a>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                {% elif session.get('role') == 'parent' %}
+                    <a href="{{ url_for('home') }}">Home</a>
+                    <a href="{{ url_for('parent_dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('parent_request') }}">Request Pickup</a>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="page fade-in">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Global JS -->
+    <script src="{{ url_for('send_static', path='js/map.js') }}"></script>
+    <script src="{{ url_for('send_static', path='js/polling.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('send_static', path='css/admin_track_bus.css') }}">
+{% endblock %}
+{% block content %}
+<h2 class="page-title">Track Bus</h2>
+
+<div class="card grid-2">
+  <div class="panel-left">
+    <img src="{{ url_for('send_static', path='img/map.png') }}" class="map-img">
+  </div>
+
+  <div class="panel-right">
+    <div class="card small">
+      <label for="bus_select">Select Bus</label>
+      <select id="bus_select" class="input-select"></select>
+    </div>
+
+    <div class="card small" id="bus_info">
+      <h4>Bus Info</h4>
+      <div id="info_body">Choose a bus to see historical path & details.</div>
+    </div>
+
+    <div class="card small" id="history_list">
+      <h4>Recent Points</h4>
+      <div id="hist_items">No data</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const map = initMap('map');
+let histLayer;
+async function loadBuses(){
+  const res = await fetch('/api/buses');
+  const buses = await res.json();
+  const sel = document.getElementById('bus_select');
+  sel.innerHTML = '<option value="">-- select a bus --</option>';
+  buses.forEach(b=>{
+    const opt = document.createElement('option'); opt.value=b.bus_id; opt.innerText=b.bus_id + ' — ' + (b.bus_number || '');
+    sel.appendChild(opt);
+  });
+  sel.onchange = async function(){
+    const id = sel.value;
+    if(!id) return;
+    const r = await fetch('/api/historical_routes?bus_id='+id);
+    const pts = await r.json();
+    const coords = pts.map(p=>[parseFloat(p.lat), parseFloat(p.lng)]);
+    const info = document.getElementById('info_body');
+    info.innerHTML = `<b>Points:</b> ${coords.length} &nbsp; <b>Bus:</b> ${id}`;
+    const histItems = document.getElementById('hist_items');
+    histItems.innerHTML = coords.slice(-10).map((c,i)=>`<div class="hist-row">#${i+1} — ${c[0].toFixed(5)}, ${c[1].toFixed(5)}</div>`).join('');
+    if(histLayer) map.removeLayer(histLayer);
+    if(coords.length){
+      histLayer = L.polyline(coords, {color:'#4da3ff'}).addTo(map);
+      map.fitBounds(histLayer.getBounds(), {padding:[40,40]});
+    }
+  };
+}
+loadBuses();
+</script>
+{% endblock %}

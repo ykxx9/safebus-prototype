@@ -1,0 +1,6 @@
+.alerts-grid { display:flex; gap:20px; align-items:flex-start; }
+.alerts-list { flex: 1; padding:12px; }
+.alerts-map { width: 420px; min-width:320px; }
+.alert-row { padding:10px; border-bottom:1px solid #2b2c2e; display:flex; justify-content:space-between; align-items:center; }
+.muted.small { color:#a9abb0; font-size:0.85rem; }
+.alert-actions .btn { margin-left:8px; }

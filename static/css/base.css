@@ -1,0 +1,176 @@
+/* ================
+   GLOBAL RESET
+================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #1f2022;
+    color: #f1f1f1;
+    overflow-x: hidden;
+}
+
+/* ================
+   NAVBAR
+================ */
+.navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: #2a2b2d;
+    padding: 12px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    z-index: 9999;
+}
+
+.navbar-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.nav-links a {
+    margin-left: 18px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1rem;
+    position: relative;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a::after {
+    content: "";
+    width: 0;
+    height: 2px;
+    background: #4da3ff;
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    transition: 0.25s ease;
+}
+
+/* ================
+   PAGE CONTAINER
+================ */
+.page {
+    padding-top: 100px;
+    max-width: 1200px;
+    margin: auto;
+    padding-bottom: 50px;
+}
+
+/* ================
+   CARDS
+================ */
+.card {
+    background: #2b2d2f;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.35);
+    margin-bottom: 20px;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+/* ================
+   INPUTS
+================ */
+input, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    background: #1f2022;
+    border: 1px solid #333;
+    color: #eee;
+    margin-top: 6px;
+    margin-bottom: 12px;
+}
+
+/* ================
+   BUTTONS
+================ */
+.btn {
+    background: #4da3ff;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ripple effect */
+.btn:active::after {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    animation: ripple 0.5s ease-out;
+}
+
+@keyframes ripple {
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+    }
+}
+
+/* ================
+   MAP ELEMENT
+================ */
+.map {
+    height: 420px;
+    width: 100%;
+    border-radius: 14px;
+    border: 2px solid #333;
+    filter: brightness(0.85);
+    margin-top: 10px;
+}
+
+.map-img {
+    width: 100%;
+    height: 420px;         /* Forces visibility */
+    object-fit: cover;     /* Scales nicely */
+    border-radius: 16px;
+    border: 2px solid #333;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    display: block;
+}
+
+
+/* ================
+   PAGE ANIMATIONS
+================ */
+.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

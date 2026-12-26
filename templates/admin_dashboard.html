@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('send_static', path='css/admin_dashboard.css') }}">{% endblock %}
+
+
+{% block content %}
+<h2 class="fade-in">Admin Dashboard</h2>
+<div class="card fade-in">
+<img src="{{ url_for('send_static', path='img/map.png') }}" class="map-img">
+</div>
+
+
+<div class="overlay-card fade-in" id="alertBox"></div>
+
+
+<script>
+const map = initMap('map');
+let markers = {};
+
+
+startPolling('/api/bus_locations', (err,data)=>{
+if(err) return;
+data.forEach(b=>{
+let lat = parseFloat(b.lat), lng = parseFloat(b.lng);
+if(!markers[b.bus_id])
+markers[b.bus_id] = placeBusMarker(map, lat, lng, b.bus_id);
+else markers[b.bus_id].setLatLng([lat,lng]);
+});
+});
+
+
+startPolling('/api/alerts', (err,data)=>{
+let box = document.getElementById('alertBox');
+box.innerHTML = `<h3>Alerts</h3>`;
+(data.alerts || []).forEach(a=>{
+box.innerHTML += `<div class='alert-item'>${a.alert_type}: ${a.description}</div>`;
+});
+});
+</script>
+{% endblock %}
