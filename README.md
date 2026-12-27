@@ -1,5 +1,9 @@
 # SafeBus: School Bus Tracking Prototype
 
+**Live demo:** https://safebus-prototype.onrender.com
+
+_Hosted on Render's free plan, so the first load can take about a minute._
+
 A prototype I built to help a school and parents keep track of buses: live bus positions, missed-bus requests and safety alerts.
 
 ## Demo login
