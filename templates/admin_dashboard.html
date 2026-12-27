@@ -1,17 +1,20 @@
 {% extends 'base.html' %}
-{% block extra_css %}<link rel="stylesheet" href="{{ url_for('send_static', path='css/admin_dashboard.css') }}">{% endblock %}
 
 
 {% block content %}
 <h2 class="fade-in">Admin Dashboard</h2>
 <div class="card fade-in">
-<img src="{{ url_for('send_static', path='img/map.png') }}" class="map-img">
+<div id="map" class="map-img" style="height:420px;width:100%;"></div>
 </div>
 
 
 <div class="overlay-card fade-in" id="alertBox"></div>
 
 
+
+{% endblock %}
+
+{% block extra_js %}
 <script>
 const map = initMap('map');
 let markers = {};

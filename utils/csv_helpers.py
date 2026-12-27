@@ -41,9 +41,9 @@ def write_csv(path, rows):
     headers = []
     if rows:
         # union of keys
-        keys = set()
+        keys = {}
         for r in rows:
-            keys.update(r.keys())
+            keys.update(dict.fromkeys(r.keys()))
         headers = list(keys)
     else:
         headers = []

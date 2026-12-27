@@ -1,24 +1,38 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('send_static', path='css/login.css') }}">
+{% endblock %}
+
 {% block content %}
-<div style="max-width:420px;margin:40px auto;padding:24px;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
-  <h2>Register Account</h2>
-  {% if error %}
-    <div style="color:#b91c1c;background:#fee2e2;padding:10px;border-radius:5px;margin-bottom:12px;">{{ error }}</div>
-  {% endif %}
-  <form method="POST" style="display:flex;flex-direction:column;gap:12px;">
-    <label>Username</label>
-    <input type="text" name="username" required style="padding:8px;">
-    <label>Email</label>
-    <input type="email" name="email" required style="padding:8px;">
-    <label>Role</label>
-    <select name="role" style="padding:8px;">
-      <option value="parent">Parent</option>
-      <option value="admin">Admin</option>
-    </select>
-    <label>Password</label>
-    <input type="password" name="password" required style="padding:8px;">
-    <button type="submit" style="padding:10px;background:#2563eb;color:#fff;border:none;border-radius:5px;cursor:pointer;">Register</button>
-  </form>
-  <p style="margin-top:14px;">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+
+<div class="login-wrapper fade-in">
+
+    <div class="login-card card">
+        <h2>Register</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}
+            <p class="error">{{ message }}</p>
+          {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Username</label>
+            <input type="text" name="username" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button class="btn login-btn">Register</button>
+        </form>
+        <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+    </div>
+
 </div>
+
 {% endblock %}

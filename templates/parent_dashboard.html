@@ -22,11 +22,15 @@
   <div>
     <div class="card">
       <h4>Live Map</h4>
-      <img src="{{ url_for('send_static', path='img/map.png') }}" class="map-img">
+      <div id="map" class="map-img" style="height:420px;width:100%;"></div>
     </div>
   </div>
 </div>
 
+
+{% endblock %}
+
+{% block extra_js %}
 <script>
 const map = initMap('map');
 let pmarkers = {};

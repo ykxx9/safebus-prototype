@@ -7,7 +7,7 @@
 
 <div class="card grid-2">
   <div class="panel-left">
-    <img src="{{ url_for('send_static', path='img/map.png') }}" class="map-img">
+    <div id="map" class="map-img" style="height:420px;width:100%;"></div>
   </div>
 
   <div class="panel-right">
@@ -28,6 +28,10 @@
   </div>
 </div>
 
+
+{% endblock %}
+
+{% block extra_js %}
 <script>
 const map = initMap('map');
 let histLayer;

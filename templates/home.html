@@ -15,9 +15,14 @@
 <!-- LIVE PREVIEW MAP -->
 <section class="map-section fade-in">
     <h2>Live Bus Map Preview</h2>
-    <img src="{{ url_for('send_static', path='img/map.png') }}" class="map-img">
+    <div id="home_map" class="map-img" style="height:420px;width:100%;"></div>
 </section>
 
+
+
+{% endblock %}
+
+{% block extra_js %}
 <script>
 // Home page map preview
 const hmap = initMap('home_map');
@@ -38,5 +43,4 @@ startPolling('/api/bus_locations', (err, data) => {
     });
 });
 </script>
-
 {% endblock %}
